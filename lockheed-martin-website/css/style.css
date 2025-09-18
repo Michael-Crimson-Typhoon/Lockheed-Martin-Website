@@ -1,0 +1,263 @@
+/* Import fonts, e.g., from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+/* CSS Variables for consistent styling */
+:root {
+    --primary-blue: #003478; /* Lockheed Martin's brand blue */
+    --dark-bg: #1a1a1a;
+    --light-text: #f0f0f0;
+    --accent-color: #f7a600; /* A touch of gold or orange for emphasis */
+    --font-family: 'Poppins', sans-serif;
+}
+
+/* General Body and Typography */
+body {
+    font-family: var(--font-family);
+    background-color: var(--dark-bg);
+    color: var(--light-text);
+    margin: 0;
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    font-weight: 600;
+}
+
+.section {
+    padding: 80px 5%;
+    text-align: center;
+}
+
+.section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 60px;
+}
+
+.section-description {
+    max-width: 800px;
+    margin: 0 auto 50px auto;
+    font-size: 1.1rem;
+    color: #ccc;
+}
+
+/* Header and Navigation */
+.main-header {
+    background: rgba(26, 26, 26, 0.8);
+    backdrop-filter: blur(10px);
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+}
+
+.logo img {
+    height: 40px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    margin: 0;
+}
+
+.nav-links li a {
+    color: var(--light-text);
+    text-decoration: none;
+    padding: 0 15px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-links li a:hover {
+    color: var(--accent-color);
+}
+
+/* Hero Section */
+.hero-section {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: url('../images/hero-background.jpg') no-repeat center center/cover;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 20px;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+}
+
+.cta-button {
+    background-color: var(--primary-blue);
+    color: var(--light-text);
+    padding: 15px 30px;
+    text-decoration: none;
+    border-radius: 50px;
+    transition: background-color 0.3s ease;
+}
+
+.cta-button:hover {
+    background-color: #00459c;
+}
+
+/* Card Components (Capabilities & News) */
+.card-container, .news-grid, .r-d-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.card, .news-item, .r-d-item {
+    background: #2b2b2b;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover, .news-item:hover, .r-d-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+.card img, .news-item img, .r-d-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card h3, .news-item h3, .r-d-item h3 {
+    color: var(--accent-color);
+    margin: 20px 0 10px;
+    padding: 0 15px;
+}
+
+.card p, .news-item p, .r-d-item p {
+    padding: 0 15px 20px;
+    color: #bbb;
+}
+
+/* Global Presence Section */
+.global-image-container {
+    position: relative;
+    max-width: 1000px;
+    margin: 0 auto 50px auto;
+}
+
+.global-image-container img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.overlay-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.7);
+    padding: 25px 40px;
+    border-radius: 8px;
+    text-align: center;
+    color: var(--light-text);
+}
+
+.overlay-text h3 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    color: var(--accent-color);
+}
+
+.regional-highlights {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.highlight-item {
+    width: 280px;
+    background: #2b2b2b;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    text-align: center;
+}
+
+.highlight-item img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+
+.highlight-item h4 {
+    color: var(--primary-blue);
+    margin-top: 15px;
+    font-size: 1.3rem;
+}
+
+.highlight-item p {
+    font-size: 0.9rem;
+    color: #bbb;
+    padding: 0 15px 20px;
+}
+
+/* Footer */
+.main-footer {
+    background-color: #000;
+    padding: 40px 5%;
+    text-align: center;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.footer-links a {
+    color: var(--light-text);
+    text-decoration: none;
+    padding: 0 15px;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--accent-color);
+}
+
+.social-media a {
+    color: var(--light-text);
+    font-size: 1.5rem;
+    margin: 20px 10px 0;
+    transition: color 0.3s ease;
+}
+
+.social-media a:hover {
+    color: var(--primary-blue);
+}
